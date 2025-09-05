@@ -1,0 +1,447 @@
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Etheron Planet with Info and Directional Planets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap");
+      body {
+        font-family: "Montserrat", sans-serif;
+      }
+      /* Container for orbits and planets */
+      .orbit-container {
+        position: relative;
+        width: 900px;
+        height: 900px;
+        top: -223px;
+        margin: 0 auto;
+      }
+      /* Orbit lines */
+      .orbit {
+        position: absolute;
+        border: 1px solid rgba(58, 58, 90, 0.5);
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform-origin: center center;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        pointer-events: none;
+        z-index: 1;
+      }
+      /* Orbit sizes and animation directions/durations */
+      .orbit-1 {
+        width: 650px;
+        height: 650px;
+        margin-left: -325px;
+        margin-top: -325px;
+        animation: rotateOrbit 40s linear infinite;
+      }
+      .orbit-2 {
+        width: 530px;
+        height: 530px;
+        margin-left: -265px;
+        margin-top: -265px;
+        animation: rotateOrbitReverse 35s linear infinite;
+      }
+      .orbit-3 {
+        width: 410px;
+        height: 410px;
+        margin-left: -205px;
+        margin-top: -205px;
+        animation: rotateOrbit 30s linear infinite;
+      }
+      .orbit-4 {
+        width: 290px;
+        height: 290px;
+        margin-left: -145px;
+        margin-top: -145px;
+        animation: rotateOrbitReverse 25s linear infinite;
+      }
+      .orbit-5 {
+        width: 170px;
+        height: 170px;
+        margin-left: -85px;
+        margin-top: -85px;
+        animation: rotateOrbit 20s linear infinite;
+      }
+      .orbit-6 {
+        width: 110px;
+        height: 110px;
+        margin-left: -55px;
+        margin-top: -55px;
+        animation: rotateOrbitReverse 15s linear infinite;
+      }
+      /* Planets orbiting */
+      .orbiting-planet {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        transform-origin: center center;
+        box-shadow: 0 0 10px 2px rgba(255, 165, 0, 0.6);
+        z-index: 10;
+      }
+      /* Planets positioned individually on different orbits and angles */
+      /* One planet per orbit, placed at different angles */
+      .planet-1 {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(180deg, #fbbf24, #b45309);
+        border: 2px solid #7c2d12;
+        box-shadow: 0 0 10px 2px rgba(251, 191, 36, 0.6);
+      }
+      .planet-2 {
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(180deg, #047857, #065f46);
+        border: 2px solid #064e3b;
+        box-shadow: 0 0 8px 1.5px rgba(4, 120, 87, 0.6);
+      }
+      .planet-3 {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(180deg, #7c3aed, #5b21b6);
+        border: 2px solid #4c1d95;
+        box-shadow: 0 0 10px 2px rgba(124, 58, 237, 0.6);
+      }
+      .planet-4 {
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(180deg, #dc2626, #991b1b);
+        border: 2px solid #7f1d1d;
+        box-shadow: 0 0 6px 1.5px rgba(220, 38, 38, 0.6);
+      }
+      .planet-5 {
+        width: 25px;
+        height: 25px;
+        background: linear-gradient(180deg, #fbbf24, #b45309);
+        border: 2px solid #7c2d12;
+        box-shadow: 0 0 8px 1.5px rgba(251, 191, 36, 0.6);
+      }
+      .planet-6 {
+        width: 18px;
+        height: 18px;
+        background: linear-gradient(180deg, #a855f7, #6b21a8);
+        border: 2px solid #4c1d95;
+        box-shadow: 0 0 6px 1.5px rgba(168, 85, 247, 0.6);
+      }
+      /* Center big planet */
+      .center-planet-wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 320px;
+        height: 320px;
+        margin-left: -160px;
+        margin-top: -160px;
+        z-index: 20;
+        pointer-events: none;
+        background: transparent;
+      }
+      .center-planet {
+        width: 91%;
+        height: 91%;
+        top: -89px;
+        left: -3px;
+        border-radius: 50%;
+        object-fit: cover;
+        user-select: none;
+        pointer-events: auto;
+        position: relative;
+        z-index: 20;
+        animation: spinPlanet 12s linear infinite;
+      }
+      @keyframes spinPlanet {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      /* Outer big planets (no orbit lines) */
+      .outer-planet {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        /* box-shadow: 0 0 25px 8px rgba(255, 165, 0, 0.7); */
+        object-fit: cover;
+        z-index: 15;
+      }
+      .outer-planet-1 {
+        width: 120px;
+        height: 120px;
+        top: 40%;
+        left: 6%;
+        margin-top: -60px;
+        margin-left: -60px;
+        /* background: linear-gradient(180deg, #0a1f3d, #1e3a6a); */
+        box-shadow: 0 0 100px 10px #3b6bd1;
+        border: 2px solid #1e3a6a;
+        z-index: 15;
+      }
+      .outer-planet-2 {
+        width: 140px;
+        height: 140px;
+        top: 40%;
+        right: 6%;
+        margin-top: -60px;
+        margin-right: -60px;
+        /* background: linear-gradient(180deg, #ffb733, #b36a00); */
+        /* box-shadow: 0 0 30px 10px #ffb733; */
+        /* border: 2px solid #b36a00; */
+        z-index: 15;
+      }
+      /* Left and Right Labels */
+      .label-left,
+      .label-right {
+        position: absolute;
+        top: 40%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        letter-spacing: 0.1em;
+        color: #b0b0c0;
+        font-weight: 300;
+        user-select: none;
+        pointer-events: none;
+        white-space: nowrap;
+        z-index: 30;
+      }
+      .label-left {
+        left: 118;
+        margin-left: 10px;
+      }
+      .label-right {
+        right: 115;
+        margin-right: 10px;
+      }
+      /* Info section below ETHERON */
+      .info-section {
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 3rem;
+        padding: 0 1rem;
+        flex-wrap: wrap;
+        color: #7a7a9d;
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        font-weight: 600;
+      }
+      .info-item {
+        display: flex;
+        flex-direction: column;
+        min-width: 120px;
+        margin-bottom: 1rem;
+        color: #7a7a9d;
+      }
+      .info-label {
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        color: #7a7a9d;
+      }
+      .info-value {
+        font-size: 16px;
+        font-weight: 700;
+        color: white;
+      }
+      @media (max-width: 768px) {
+        .orbit-container {
+          width: 100vw;
+          height: 100vw;
+          max-width: 700px;
+          max-height: 700px;
+        }
+        .center-planet-wrapper {
+          width: 240px;
+          height: 240px;
+          margin-left: -120px;
+          margin-top: -120px;
+        }
+        .outer-planet-1,
+        .outer-planet-2 {
+          width: 90px;
+          height: 90px;
+          margin-top: -45px;
+          margin-left: -45px;
+          margin-right: -45px;
+        }
+        .label-left,
+        .label-right {
+          font-size: 20px;
+        }
+        .info-section {
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          justify-content: center;
+        }
+        .info-item {
+          min-width: 100px;
+          margin: 0 0.5rem 1rem;
+        }
+        .info-value {
+          font-size: 14px;
+        }
+      }
+      /* Animations */
+      @keyframes rotateOrbit {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes rotateOrbitReverse {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(-360deg);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-b from-[#0f1229] via-[#1a1a3a] to-[#1a0f3a] min-h-screen text-white overflow-x-hidden"
+  >
+    <header
+      class="max-w-[1440px] mx-auto px-6 sm:px-10 md:px-16 lg:px-24 xl:px-32 pt-8 flex justify-between items-center text-[14px] font-normal tracking-widest"
+    >
+      <nav class="flex space-x-12">
+        <a class="hover:underline" href="#"> Home </a>
+        <a class="hover:underline" href="#"> About </a>
+        <a class="hover:underline" href="#"> Contact </a>
+      </nav>
+      <div class="text-[16px] tracking-widest font-light">METEORA</div>
+      <nav class="flex space-x-12">
+        <a class="hover:underline" href="#"> Galaxies </a>
+        <a class="hover:underline" href="#"> Solar System </a>
+        <a class="hover:underline" href="#"> Earth </a>
+      </nav>
+    </header>
+    <main
+      class="max-w-[1440px] mx-auto px-6 sm:px-10 md:px-16 lg:px-24 xl:px-32 mt-12 flex flex-col items-center"
+    >
+      <h1
+        class="text-[40px] sm:text-[48px] md:text-[56px] lg:text-[30px] font-light tracking-[0.3em] mb-6"
+      >
+        ETHERON
+      </h1>
+      <section class="info-section">
+        <div class="info-item">
+          <div class="info-label">GALAXY</div>
+          <div class="info-value">Andromeda-IV</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">DIAMETER</div>
+          <div class="info-value">16,400 km</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">DAY LENGTH</div>
+          <div class="info-value">26 Earth hours</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">AVG TEMPERATURE</div>
+          <div class="info-value">-20°C to 0°C</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">CLIMATE</div>
+          <div class="info-value">Polar</div>
+        </div>
+      </section>
+      <section class="relative orbit-container">
+        <!-- Left and Right Labels -->
+        <div class="label-left">ORIONIS</div>
+        <div class="label-right">LUMENARA</div>
+        <!-- Orbits -->
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3"></div>
+        <div class="orbit orbit-4"></div>
+        <div class="orbit orbit-5"></div>
+        <div class="orbit orbit-6"></div>
+        <!-- One planet per orbit, placed at different angles -->
+        <div class="orbiting-planet planet-1"></div>
+        <div class="orbiting-planet planet-2"></div>
+        <div class="orbiting-planet planet-3"></div>
+        <div class="orbiting-planet planet-4"></div>
+        <div class="orbiting-planet planet-5"></div>
+        <div class="orbiting-planet planet-6"></div>
+        <!-- Center big planet wrapper -->
+        <div class="center-planet-wrapper">
+          <img
+            alt="Large purple and blue planet with glowing effects centered in the page"
+            class="center-planet"
+            height="320"
+            src="Purple Planet.png"
+            width="320"
+          />
+        </div>
+        <!-- Outer big planets (no orbit lines) -->
+        <img
+          alt="Large Earth-like planet with blue oceans and white clouds on left side"
+          class="outer-planet outer-planet-1"
+          height="100"
+          src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRQSVLHkgmxzDBldC290M7f-el0VjDwwG01fdMZvD2ai9nCmMAN"
+          width="100"
+        />
+        <img
+          alt="Large orange planet with surface texture on right side"
+          class="outer-planet outer-planet-2"
+          height="100"
+          src="https://static.wixstatic.com/media/c747cb_ba8a03f5dbab4409a20215ba9e18ae6a~mv2.png/v1/fill/w_980,h_980,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/c747cb_ba8a03f5dbab4409a20215ba9e18ae6a~mv2.png"
+          width="100"
+        />
+      </section>
+    </main>
+    <!-- Add this script before </body> -->
+    <script>
+      // Number of planets and their orbit radii (in px)
+      const planets = [
+        { selector: ".planet-1", radius: 325, speed: 0.012 },
+        { selector: ".planet-2", radius: 265, speed: -0.014 },
+        { selector: ".planet-3", radius: 205, speed: 0.018 },
+        { selector: ".planet-4", radius: 145, speed: -0.022 },
+        { selector: ".planet-5", radius: 85, speed: 0.028 },
+        { selector: ".planet-6", radius: 55, speed: -0.035 },
+      ];
+
+      const centerX = 450; // Half of orbit-container width (900px)
+      const centerY = 450; // Half of orbit-container height (900px)
+      let time = 0;
+
+      function animatePlanets() {
+        time += 1;
+        planets.forEach((planet, i) => {
+          const angle = time * planet.speed + (i * Math.PI) / 3;
+          const x = centerX + planet.radius * Math.cos(angle);
+          const y = centerY + planet.radius * Math.sin(angle);
+          const el = document.querySelector(planet.selector);
+          if (el) {
+            el.style.left = x - el.offsetWidth / 2 + "px";
+            el.style.top = y - el.offsetHeight / 2 + "px";
+          }
+        });
+        requestAnimationFrame(animatePlanets);
+      }
+
+      // Remove CSS animation from orbiting planets
+      document.querySelectorAll(".orbiting-planet").forEach((el) => {
+        el.style.animation = "none";
+      });
+
+      animatePlanets();
+    </script>
+  </body>
+</html>
